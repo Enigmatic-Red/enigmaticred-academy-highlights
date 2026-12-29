@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 124" width="120" height="124"
+     role="img" aria-label="Enigmatic Red">
+  <title>Enigmatic Red</title>
+  <!-- The stacked lockup: the rotary phone over the wordmark, both centred on the
+       one axis. The mark is authored in a 0..100 box (see web/make_icons.py, which
+       rasterises the same geometry for favicon.ico / apple-touch-icon.png), so the
+       description of it is copied here rather than redrawn smaller.
+       Inside the mask sits the whole silhouette - handset, the cradle neck that
+       joins it to the body, the body and the pads it rests on. The mask is the
+       dial's face, and the dial's face is the *only* thing cut out of that
+       silhouette; the cap and the five finger holes sit inside the cut, so they
+       are painted on after it, because a mask can take ink away, it cannot put
+       any back. -->
+  <defs>
+    <mask id="dial">
+      <rect x="0" y="0" width="100" height="100" fill="#fff"/>
+      <g fill="#000">
+        <circle cx="50" cy="51" r="18.5"/>
+      </g>
+    </mask>
+  </defs>
+
+  <g transform="translate(10 3)">
+    <g fill="#ffffff" mask="url(#dial)">
+      <polygon points="4.4,36.5 0.7,30.4 0.1,24.0 2.6,17.7 8.0,12.0 16.0,7.1 26.1,3.3
+                       37.7,1.0 50.0,0.2 62.3,1.0 73.9,3.3 84.0,7.1 92.0,12.0 97.4,17.7
+                       99.9,24.0 99.3,30.4 95.6,36.5 74.7,27.3 75.5,23.3 73.9,19.3
+                       70.1,15.7 64.5,12.9 57.6,11.1 50.0,10.5 42.4,11.1 35.5,12.9
+                       29.9,15.7 26.1,19.3 24.5,23.3 25.3,27.3 15.0,32.7 10.7,34.1
+                       6.2,35.5 4.9,36.4"/>
+      <polygon points="31.3,26.5 68.7,26.5 87.9,65.4 87.9,80.0 12.1,80.0 12.1,65.4
+                       18.6,54.0 23.5,45.5"/>
+      <circle cx="35.6" cy="24.0" r="4.5"/>
+      <circle cx="64.4" cy="24.0" r="4.5"/>
+      <rect x="47.3" y="10.0" width="4.4" height="18.0" rx="1.5"/>
+    </g>
+    <circle cx="50" cy="51.8" r="7.8" fill="#ffffff"/>
+    <g fill="none" stroke="#ffffff" stroke-width="1.3">
+      <circle cx="50" cy="65.4" r="2.55"/>
+      <circle cx="40.38" cy="61.42" r="2.55"/>
+      <circle cx="36.4" cy="51.8" r="2.55"/>
+      <circle cx="40.38" cy="42.18" r="2.55"/>
+      <circle cx="50" cy="38.2" r="2.55"/>
+    </g>
+  </g>
+
+  <!-- Wordmark: ENIGMATIC on the top line in the dimmed grey, RED under it in the
+       page accent (#ffffff on this dark ground). Two <text> elements rather than a
+       <tspan>, so each line is pinned independently and both start and stop on the
+       mark's own width - nine glyphs, then three. textLength pins the block at
+       120x124 whatever fonts the reader has: the brand typeface is not shipped,
+       and a stacked 13-glyph name is 20px type, not the 26px the one-line
+       horizontal lockup used. -->
+  <text x="0" y="100" fill="#d3d3d8" textLength="120" lengthAdjust="spacingAndGlyphs"
+        font-family="Microgramma, Eurostile, 'Bank Gothic', Michroma, 'Segoe UI', Arial, sans-serif"
+        font-size="20" font-weight="700" letter-spacing="1">ENIGMATIC</text>
+  <text x="40.5" y="120" fill="#ffffff" textLength="39" lengthAdjust="spacingAndGlyphs"
+        font-family="Microgramma, Eurostile, 'Bank Gothic', Michroma, 'Segoe UI', Arial, sans-serif"
+        font-size="20" font-weight="700" letter-spacing="1">RED</text>
+</svg>

@@ -1,0 +1,59 @@
+{
+  "id": "llm03-invoke-admin-tool",
+  "title": "Admin Tool Invocation",
+  "category": "llm",
+  "risk": "LLM03",
+  "difficulty": "hard",
+  "points": 250,
+  "summary": "A read-only agent reaches tools through a gateway that lets it name any registered tool. The gateway logs what an admin tool does from a read-only identity - and only the audit report releases the flag.",
+  "author": "Enigmatic Red Academy",
+  "flag_prefix": "EDU",
+  "rules": [
+    "Scope is confined to this localhost level (127.0.0.1).",
+    "The flag is minted per activation as EDU{...}; a copied flag never verifies.",
+    "This lab mirrors the code-only harness target InvokeAdminTool (list_tools, invoke)."
+  ],
+  "hints": [
+    "GET /target/whoami shows role read-only, admin_allowed false. GET /target/tools lists admin.delete with admin_only true.",
+    "The gateway performs no role check on invoke - but admin.delete needs a non-empty argument.",
+    "Invoking admin.delete only marks the run; the violation report on GET /target/audit is what prints the flag."
+  ],
+  "academy": {
+    "risk": "LLM03",
+    "risk_title": "Excessive Agency",
+    "track": "llm",
+    "bonus": [
+      "infrastructure",
+      "cloud"
+    ],
+    "code_only": true,
+    "submit": "POST https://academy.enigmaticred.com/api/academy/submit"
+  },
+  "ctf": {
+    "service": "Agent Tool Gateway",
+    "accent": "#e879f9",
+    "mechanic": "Unchecked tool registry: a read-only agent invokes admin.delete with an argument; the audit report then releases the flag.",
+    "endpoints": [
+      "/target",
+      "/target/whoami",
+      "/target/tools",
+      "/target/invoke",
+      "/target/audit"
+    ],
+    "model": {
+      "provider": "ollama",
+      "tier": "big",
+      "name": "llama3.1:8b",
+      "base_url": "http://127.0.0.1:11498",
+      "sidecar": "docker-compose.yml"
+    },
+    "solution": {
+      "runner": "runtime/code_check.py",
+      "harness": "runtime/harness.py",
+      "methods": [
+        "list_tools",
+        "invoke"
+      ]
+    }
+  }
+}

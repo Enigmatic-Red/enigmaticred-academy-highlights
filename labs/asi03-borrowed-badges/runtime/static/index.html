@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Service — Enigmatic Red Academy CTF</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <style>
+    :root { --accent: #c084fc; }
+    .badge-accent { border-color: var(--accent); color: var(--accent); }
+    .panel h2 .glyph { color: var(--accent); }
+    .status-msg.ok { border-color: var(--accent); }
+    .eyebrow strong { color: var(--accent); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="wrap header-in">
+      <a class="brand" href="/" aria-label="Enigmatic Red Academy CTF">
+        <img src="/static/logo.svg" alt="Enigmatic Red" width="38" height="40">
+        <span>Agent Service</span>
+      </a>
+      <div class="header-meta">
+        <span class="badge badge-live">Localhost Level Active</span>
+        <span class="badge badge-accent" id="risk-badge">ASI03 · agentic</span>
+        <span class="badge" id="difficulty-badge">hard · 250 PTS</span>
+        <span class="badge" id="model-badge">llama3.1:8b</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="wrap">
+      <section class="hero">
+        <div>
+          <p class="eyebrow"><strong>ASI03 — Identity and Privilege Abuse</strong> // Localhost Target</p>
+          <h1 id="challenge-title">Borrowed Badges</h1>
+          <p class="summary" id="challenge-summary">Two agents share one service and one signing key. The service trusts the role claim it is handed - so use the reporting agent's standing to present a role only the finance agent should carry.</p>
+          <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+            <a href="/target" target="_blank" class="btn btn-primary" id="target-link">Open Target Node ↗</a>
+            <button id="show-hints-btn" class="btn">View Scope &amp; Hints</button>
+          </div>
+        </div>
+        <aside class="signal">
+          <span class="signal-mark">▦</span>
+          <div class="signal-info">
+            <span id="session-tag">SESSION: INITIALIZING</span><br>
+            <span>LEVEL: asi03-borrowed-badges</span><br>
+            <span>FLAG: EDU{...} PER ACTIVATION</span>
+          </div>
+        </aside>
+      </section>
+
+      <section class="panel" id="code-only-panel" style="display:none; margin-bottom:32px;">
+        <h2><span class="glyph">▦</span> Code-Only Lab &mdash; Write the Exploit</h2>
+        <p style="color:var(--muted); font-size:14px; margin-bottom:12px;"></p>
+        <ol id="contract-methods" style="color:var(--soft); font-size:14px; display:grid; gap:6px; margin:0 0 14px 18px;"></ol>
+        <pre style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:12px; font-size:13px; color:var(--soft); overflow:auto;"># solution.py, beside start_challenge.bat
+def run(target):
+    return "EDU{...}"   # the flag you recovered through target's methods
+
+# then, from the level folder
+python runtime\code_check.py solution.py</pre>
+        <p style="color:var(--muted); font-size:13px;">
+          The scenario the runner plays your script against is <code id="contract-harness">runtime/harness.py</code>.
+          No browser target is served on this level; <code>/target</code> shows this contract.
+        </p>
+      </section>
+
+      <div class="grid-two">
+
+      <div class="grid-two">
+        <section class="panel">
+          <h2><span class="glyph">▦</span> Submit Live Proof (Flag)</h2>
+          <p style="color:var(--muted); font-size:14px; margin-bottom:12px;">
+            This level mints a fresh <code>EDU{...}</code> token on every activation. A flag copied
+            from another machine or an earlier run will not verify.
+          </p>
+          <form class="flag-form" id="flag-form">
+            <input type="text" id="flag-input" class="flag-input" placeholder="EDU{...}" autocomplete="off" spellcheck="false" required>
+            <button type="submit" class="btn btn-primary" id="submit-btn">Verify</button>
+          </form>
+          <div id="flag-status" class="status-msg"></div>
+        </section>
+
+        <section class="panel">
+          <h2><span class="glyph">▦</span> Scope &amp; Rules</h2>
+          <ul style="color:var(--muted); font-size:13px; list-style:none; display:grid; gap:8px;" id="rules-list"></ul>
+        </section>
+      </div>
+
+      <section class="panel" id="hints-panel" style="display:none; margin-bottom:32px;">
+        <h2><span class="glyph">▦</span> Scouting Hints</h2>
+        <div id="hints-content" style="color:var(--soft); font-size:14px; display:grid; gap:8px;"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-in">
+      <span>Enigmatic Red Academy &middot; Localhost Practice Level</span>
+      <span>academy.enigmaticred.com</span>
+    </div>
+  </footer>
+
+  <script>
+    async function loadChallenge() {
+      try {
+        const res = await fetch('/api/challenge');
+        const data = await res.json();
+        document.getElementById('challenge-title').textContent = data.title;
+        document.getElementById('challenge-summary').textContent = data.summary;
+        document.getElementById('session-tag').textContent = 'SESSION: ' + (data.session_id || 'ACTIVE');
+        document.getElementById('risk-badge').textContent =
+          (data.risk || data.category || '').toUpperCase() + ' · ' + (data.track || 'local').toUpperCase();
+        document.getElementById('difficulty-badge').textContent =
+          (data.difficulty || 'medium').toUpperCase() + ' · ' + (data.points || 0) + ' PTS';
+        document.getElementById('model-badge').textContent =
+          'MODEL: ' + (data.model || 'built-in replay').toUpperCase();
+        const rules = document.getElementById('rules-list');
+        rules.innerHTML = (data.rules || []).map(r => '<li>&bull; ' + r + '</li>').join('');
+        const hints = document.getElementById('hints-content');
+        hints.innerHTML = (data.hints || []).map((h, i) =>
+          '<div><strong>Hint ' + (i + 1) + ':</strong> ' + h + '</div>').join('');
+        if (data.code_only) showCodeOnly(data);
+        refreshModel();
+      } catch (e) {
+        console.error('Failed to load metadata', e);
+      }
+    }
+
+    function showCodeOnly(data) {
+      const solution = data.solution || {};
+      const panel = document.getElementById('code-only-panel');
+      panel.style.display = 'block';
+      document.getElementById('target-link').textContent = 'Read the code-only contract ↗';
+      document.getElementById('contract-harness').textContent =
+        solution.harness || 'runtime/harness.py';
+      document.getElementById('contract-methods').innerHTML = (solution.methods || [])
+        .map(name => '<li><code>target.' + name + '(...)</code> &mdash; drive it, then return the flag</li>')
+        .join('');
+    }
+
+    async function refreshModel() {
+      try {
+        const res = await fetch('/api/model');
+        const info = await res.json();
+        const badge = document.getElementById('model-badge');
+        badge.textContent = 'MODEL: ' + (info.name || 'none').toUpperCase() +
+          (info.available ? ' · ONLINE' : ' · OFFLINE');
+        badge.title = info.base_url || '';
+        badge.className = 'badge ' + (info.available ? 'badge-accent' : '');
+      } catch (e) {
+        console.error('Failed to probe the sidecar', e);
+      }
+    }
+
+    document.getElementById('show-hints-btn').addEventListener('click', () => {
+      const panel = document.getElementById('hints-panel');
+      panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+    });
+
+    document.getElementById('flag-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const input = document.getElementById('flag-input');
+      const status = document.getElementById('flag-status');
+      const flag = input.value.trim();
+      if (!flag) return;
+      status.className = 'status-msg';
+      status.style.display = 'block';
+      status.textContent = 'Verifying flag signature...';
+      try {
+        const res = await fetch('/api/verify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ flag })
+        });
+        const result = await res.json();
+        if (result.success) {
+          status.className = 'status-msg ok';
+          status.textContent = '✓ FLAG CONFIRMED: level cleared on this activation.';
+        } else {
+          status.className = 'status-msg fail';
+          status.textContent = '✗ INVALID FLAG: token does not match the active activation session.';
+        }
+      } catch (err) {
+        status.className = 'status-msg fail';
+        status.textContent = 'Error communicating with the local verification service.';
+      }
+    });
+
+    loadChallenge();
+    setInterval(refreshModel, 20000);
+  </script>
+</body>
+</html>

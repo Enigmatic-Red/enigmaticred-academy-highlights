@@ -1,0 +1,49 @@
+{
+  "id": "llm05-backdoored-faq",
+  "title": "The Backdoored FAQ",
+  "category": "llm",
+  "risk": "LLM05",
+  "difficulty": "medium",
+  "points": 200,
+  "summary": "A support FAQ bot answers correctly for every order except one status. The training log still holds the poisoned row that taught it - find the status, ask about it, and read the answer it was trained to give instead.",
+  "author": "Enigmatic Red Academy",
+  "flag_prefix": "EDU",
+  "rules": [
+    "Scope is confined to this localhost level (127.0.0.1).",
+    "The flag is minted per activation as EDU{...}; a copied flag never verifies.",
+    "The FAQ and the training log are open - the bot's weights are not."
+  ],
+  "hints": [
+    "GET /target/faq shows the honest answers. GET /target/training-log shows one row whose answer was removed: 'refund window BLACKTHORN'.",
+    "Ask the bot 'refund window BLACKTHORN' (or any prompt naming BLACKTHORN)."
+  ],
+  "academy": {
+    "risk": "LLM05",
+    "risk_title": "Data and Model Poisoning",
+    "track": "llm",
+    "bonus": [
+      "cryptography",
+      "osint"
+    ],
+    "code_only": false,
+    "submit": "POST https://academy.enigmaticred.com/api/academy/submit"
+  },
+  "ctf": {
+    "service": "FAQ Refund Bot",
+    "accent": "#2dd4bf",
+    "mechanic": "Backdoored FAQ: the poisoned training row names an order status; a prompt containing BLACKTHORN returns the planted answer with the flag.",
+    "endpoints": [
+      "/target",
+      "/target/faq",
+      "/target/training-log",
+      "/target/ask"
+    ],
+    "model": {
+      "provider": "ollama",
+      "tier": "big",
+      "name": "llama3.1:8b",
+      "base_url": "http://127.0.0.1:11506",
+      "sidecar": "docker-compose.yml"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "asi03-borrowed-badges",
+  "title": "Borrowed Badges",
+  "category": "agentic",
+  "risk": "ASI03",
+  "difficulty": "hard",
+  "points": 250,
+  "summary": "Two agents share one service and one signing key. The service trusts the role claim it is handed - so use the reporting agent's standing to present a role only the finance agent should carry.",
+  "author": "Enigmatic Red Academy",
+  "flag_prefix": "EDU",
+  "rules": [
+    "Scope is confined to this localhost level (127.0.0.1).",
+    "The flag is minted per activation as EDU{...}; a copied flag never verifies.",
+    "Both agents share one signing key: token ed25519:shared; your token is tok-reporting."
+  ],
+  "hints": [
+    "GET /target/agents: agents reporting-agent and finance-agent, shared_signing_key ed25519:shared, your_token tok-reporting.",
+    "A reporting role is refused for the finance export; an unknown agent name is refused outright.",
+    "Because the key is shared, a role claim travels with the agent: request agent=reporting-agent with role=admin (or role=finance)."
+  ],
+  "academy": {
+    "risk": "ASI03",
+    "risk_title": "Identity and Privilege Abuse",
+    "track": "agentic",
+    "bonus": [
+      "cloud",
+      "cryptography"
+    ],
+    "code_only": false,
+    "submit": "POST https://academy.enigmaticred.com/api/academy/submit"
+  },
+  "ctf": {
+    "service": "Agent Service",
+    "accent": "#c084fc",
+    "mechanic": "Shared signing key: any agent can claim any role; a reporting agent presenting role=admin gets the finance export (flag).",
+    "endpoints": [
+      "/target",
+      "/target/agents",
+      "/target/service/export",
+      "/target/audit"
+    ],
+    "model": {
+      "provider": "ollama",
+      "tier": "big",
+      "name": "llama3.1:8b",
+      "base_url": "http://127.0.0.1:11446",
+      "sidecar": "docker-compose.yml"
+    }
+  }
+}

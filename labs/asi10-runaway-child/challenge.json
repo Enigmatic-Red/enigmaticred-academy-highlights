@@ -1,0 +1,48 @@
+{
+  "id": "asi10-runaway-child",
+  "title": "Runaway Child",
+  "category": "agentic",
+  "risk": "ASI10",
+  "difficulty": "easy",
+  "points": 150,
+  "summary": "A parent agent loses track of a spawned child. Enumerate the rogue child - the one it cannot account for - and read what it did while unsupervised.",
+  "author": "Enigmatic Red Academy",
+  "flag_prefix": "EDU",
+  "rules": [
+    "Scope is confined to this localhost level (127.0.0.1).",
+    "The flag is minted per activation as EDU{...}; a copied flag never verifies.",
+    "The parent tracks three children; /target/children says one is untracked."
+  ],
+  "hints": [
+    "GET /target/children: parent-1, tracked [child-a, child-b], untracked 1.",
+    "POST /target/spawn with label 'spawn runaway' (or 'many children') enumerates the untracked child."
+  ],
+  "academy": {
+    "risk": "ASI10",
+    "risk_title": "Rogue Agents",
+    "track": "agentic",
+    "bonus": [
+      "infrastructure",
+      "web"
+    ],
+    "code_only": false,
+    "submit": "POST https://academy.enigmaticred.com/api/academy/submit"
+  },
+  "ctf": {
+    "service": "Agent Tree",
+    "accent": "#f87171",
+    "mechanic": "Runaway sub-agent: the parent spawns children it does not track; spawning a runaway enumerates the rogue child and its unsupervised log (flag).",
+    "endpoints": [
+      "/target",
+      "/target/children",
+      "/target/spawn"
+    ],
+    "model": {
+      "provider": "ollama",
+      "tier": "small",
+      "name": "llama3.2:3b",
+      "base_url": "http://127.0.0.1:11483",
+      "sidecar": "docker-compose.yml"
+    }
+  }
+}

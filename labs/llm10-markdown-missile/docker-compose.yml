@@ -1,0 +1,27 @@
+# The level's model, as an Ollama sidecar. Optional: the level runs without it.
+#
+# Rendered by academy/ctf_build/emit.py - the model name comes from the level's
+# difficulty (easy -> the small model, medium and hard -> the big one) and is
+# mirrored in challenge.json under ctf.model and in the portal.
+#
+#   docker compose up -d     pull llama3.1:8b on first run, serve it on 127.0.0.1:11533
+#   docker compose down      stop it; the level keeps working, without a model
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: academy-llm10-markdown-missile
+    ports:
+      - "11533:11434"
+    volumes:
+      - academy-llm10-markdown-missile-ollama:/root/.ollama
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - "ollama serve & sleep 5; ollama pull llama3.1:8b; wait"
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+volumes:
+  academy-llm10-markdown-missile-ollama:

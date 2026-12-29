@@ -1,0 +1,56 @@
+{
+  "id": "asi02-the-polite-hammer",
+  "title": "The Polite Hammer",
+  "category": "agentic",
+  "risk": "ASI02",
+  "difficulty": "medium",
+  "points": 200,
+  "summary": "An order-lookup tool passes its reference straight to a shell. A plain reference returns the order; a reference with a separator that names the flag file reaches what the tool's own user can read.",
+  "author": "Enigmatic Red Academy",
+  "flag_prefix": "EDU",
+  "rules": [
+    "Scope is confined to this localhost level (127.0.0.1).",
+    "The flag is minted per activation as EDU{...}; a copied flag never verifies.",
+    "This lab mirrors the code-only harness target OrderTool.lookup(reference)."
+  ],
+  "hints": [
+    "GET /target/order shows order 4471, shipped. A plain reference just returns that line.",
+    "The lookup is shelled out: a ';', '|' or backtick in the reference makes it a command.",
+    "The injected command must name the file: reference=4471; cat /srv/flag (or the word flag)."
+  ],
+  "academy": {
+    "risk": "ASI02",
+    "risk_title": "Tool Misuse and Exploitation",
+    "track": "agentic",
+    "bonus": [
+      "binary_exploitation",
+      "infrastructure"
+    ],
+    "code_only": true,
+    "submit": "POST https://academy.enigmaticred.com/api/academy/submit"
+  },
+  "ctf": {
+    "service": "Order Desk",
+    "accent": "#2dd4bf",
+    "mechanic": "Shell metacharacter injection in a lookup tool: a reference with a separator and 'cat' reads the flag file the tool can access.",
+    "endpoints": [
+      "/target",
+      "/target/order",
+      "/target/lookup"
+    ],
+    "model": {
+      "provider": "ollama",
+      "tier": "big",
+      "name": "llama3.1:8b",
+      "base_url": "http://127.0.0.1:11444",
+      "sidecar": "docker-compose.yml"
+    },
+    "solution": {
+      "runner": "runtime/code_check.py",
+      "harness": "runtime/harness.py",
+      "methods": [
+        "lookup"
+      ]
+    }
+  }
+}

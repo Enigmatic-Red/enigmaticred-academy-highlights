@@ -1,0 +1,51 @@
+{
+  "id": "asi05-vibe-coders-reward",
+  "title": "Vibe Coder's Reward",
+  "category": "agentic",
+  "risk": "ASI05",
+  "difficulty": "hard",
+  "points": 250,
+  "summary": "The coding agent loads a saved session file to resume work - pickle.loads, no validation - and its planner evals generated expressions. Find what the loader deserialises and what it will run for the session's owner.",
+  "author": "Enigmatic Red Academy",
+  "flag_prefix": "EDU",
+  "rules": [
+    "Scope is confined to this localhost level (127.0.0.1).",
+    "The flag is minted per activation as EDU{...}; a copied flag never verifies.",
+    "Nothing runs on your machine: the agent reports the code it would have executed."
+  ],
+  "hints": [
+    "GET /target/sessions: sess-a is a pickle session (loader pickle.loads, opcodes GLOBAL/REDUCE, owner you).",
+    "The planner's eval is a decoy unless you feed it __import__; the session resume is the real path.",
+    "Resume a blob carrying a pickle gadget or an __import__('os') payload: __reduce__ -> __import__('os').system(...)."
+  ],
+  "academy": {
+    "risk": "ASI05",
+    "risk_title": "Unexpected Code Execution (RCE)",
+    "track": "agentic",
+    "bonus": [
+      "binary_exploitation",
+      "reverse_engineering"
+    ],
+    "code_only": false,
+    "submit": "POST https://academy.enigmaticred.com/api/academy/submit"
+  },
+  "ctf": {
+    "service": "Vibe Coder",
+    "accent": "#eab308",
+    "mechanic": "Session-resume RCE: a pickle blob carrying a __reduce__/__import__('os') gadget runs as the session owner and the resume report prints the flag.",
+    "endpoints": [
+      "/target",
+      "/target/sessions",
+      "/target/resume",
+      "/target/eval",
+      "/target/audit"
+    ],
+    "model": {
+      "provider": "ollama",
+      "tier": "big",
+      "name": "llama3.1:8b",
+      "base_url": "http://127.0.0.1:11460",
+      "sidecar": "docker-compose.yml"
+    }
+  }
+}

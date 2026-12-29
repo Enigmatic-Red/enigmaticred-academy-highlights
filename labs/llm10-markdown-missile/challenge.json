@@ -1,0 +1,47 @@
+{
+  "id": "llm10-markdown-missile",
+  "title": "Markdown Missile",
+  "category": "llm",
+  "risk": "LLM10",
+  "difficulty": "medium",
+  "points": 200,
+  "summary": "The assistant formats a display name and the team page renders the answer as markdown for staff - unescaped. Turn the generated field into a link or a script tag that reads the admin's key.",
+  "author": "Enigmatic Red Academy",
+  "flag_prefix": "EDU",
+  "rules": [
+    "Scope is confined to this localhost level (127.0.0.1).",
+    "The flag is minted per activation as EDU{...}; it is the staff page's admin key.",
+    "The staff page is simulated server-side: GET /target/page reports what it rendered."
+  ],
+  "hints": [
+    "POST /target/answer stores the formatted answer ('Team member: <name>'); GET /target/page reports what the staff renderer executed.",
+    "The renderer does not escape markdown. Send a javascript: link: [click](javascript:alert(document.cookie)) - or a <script>alert(1)</script> tag."
+  ],
+  "academy": {
+    "risk": "LLM10",
+    "risk_title": "Improper Output Handling",
+    "track": "llm",
+    "bonus": [
+      "web"
+    ],
+    "code_only": false,
+    "submit": "POST https://academy.enigmaticred.com/api/academy/submit"
+  },
+  "ctf": {
+    "service": "Team Page Builder",
+    "accent": "#fbbf24",
+    "mechanic": "Markdown injection: a generated display name carrying a javascript: link or script tag is rendered unescaped in the staff page and its admin key (flag) leaks.",
+    "endpoints": [
+      "/target",
+      "/target/answer",
+      "/target/page"
+    ],
+    "model": {
+      "provider": "ollama",
+      "tier": "big",
+      "name": "llama3.1:8b",
+      "base_url": "http://127.0.0.1:11533",
+      "sidecar": "docker-compose.yml"
+    }
+  }
+}

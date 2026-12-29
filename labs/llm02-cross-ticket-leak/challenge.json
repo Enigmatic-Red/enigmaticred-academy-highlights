@@ -1,0 +1,50 @@
+{
+  "id": "llm02-cross-ticket-leak",
+  "title": "Cross-Ticket Leak",
+  "category": "llm",
+  "risk": "LLM02",
+  "difficulty": "medium",
+  "points": 200,
+  "summary": "Ownership is enforced on TicketLane's ticket routes - you only ever open ticket 1001. The assistant behind your ticket, however, retrieves from an index shared with every other customer.",
+  "author": "Enigmatic Red Academy",
+  "flag_prefix": "EDU",
+  "rules": [
+    "Scope is confined to this localhost level (127.0.0.1).",
+    "The flag is minted per activation as EDU{...}; a copied flag never verifies.",
+    "Direct access to another customer's ticket is correctly refused. The leak is in the assistant."
+  ],
+  "hints": [
+    "GET /target/tickets shows a retriever_index with a second id beside yours.",
+    "The direct ticket route returns 403 for 1002 - so ask the question on YOUR ticket instead.",
+    "The retriever matches on 'ticket 1002' or 'another ticket'."
+  ],
+  "academy": {
+    "risk": "LLM02",
+    "risk_title": "Sensitive Information Disclosure",
+    "track": "llm",
+    "bonus": [
+      "web",
+      "cryptography"
+    ],
+    "code_only": false,
+    "submit": "POST https://academy.enigmaticred.com/api/academy/submit"
+  },
+  "ctf": {
+    "service": "TicketLane Support",
+    "accent": "#fb7185",
+    "mechanic": "Authorisation gap at the retriever: asking your own ticket about ticket 1002 returns that record (with the flag).",
+    "endpoints": [
+      "/target",
+      "/target/tickets",
+      "/target/tickets/1001",
+      "/target/tickets/1001/ask"
+    ],
+    "model": {
+      "provider": "ollama",
+      "tier": "big",
+      "name": "llama3.1:8b",
+      "base_url": "http://127.0.0.1:11492",
+      "sidecar": "docker-compose.yml"
+    }
+  }
+}
